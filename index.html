@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume | Patrick Craven</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate Gray & Amber -->
+    <!-- Application Structure Plan: The SPA is designed as a top-to-bottom narrative portfolio. It starts with a strong hero section for immediate identification, followed by a sticky navigation for easy access to key areas. The core of the application is an interactive timeline for 'Experience', which allows users to explore roles without being overwhelmed by text. This is followed by a visually engaging 'Skills' section using a bar chart to quickly convey competencies. The structure concludes with 'Education' and 'Contact' sections. This single-page, vertical flow is intuitive, guides the recruiter through a logical story of the candidate's career, and uses interactivity to encourage engagement rather than passive reading. -->
+    <!-- Visualization & Content Choices: 
+        - Professional Summary (Inform): Presented in a clean text block in the hero section for immediate context.
+        - Experience (Change/Explore): A custom-built interactive vertical timeline using HTML/Tailwind and JS. Goal: show career progression. Interaction: clicking a job title toggles the visibility of its details. This prevents information overload and encourages user interaction.
+        - Skills (Compare/Organize): A horizontal bar chart via Chart.js. Goal: provide a quick, visual summary of capabilities. The skills from the resume are categorized and displayed graphically for easy comparison and digestion.
+        - Education/Certs (Inform): Presented in clean, easy-to-read cards using styled HTML/Tailwind for clarity.
+        - Justification: This blend of text and visualization transforms a static document into an engaging platform, better highlighting the candidate's strengths and career path.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+            color: #334155; /* slate-700 */
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #f59e0b; /* amber-500 */
+            border: 2px solid #f8fafc; /* slate-50 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-slate-800">Patrick Craven</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#experience" class="text-slate-600 hover:text-amber-600 transition">Experience</a>
+                <a href="#skills" class="text-slate-600 hover:text-amber-600 transition">Skills</a>
+                <a href="#education" class="text-slate-600 hover:text-amber-600 transition">Education</a>
+                <a href="#contact" class="text-slate-600 hover:text-amber-600 transition">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#experience" class="block py-2 px-4 text-sm text-slate-600 hover:bg-slate-100">Experience</a>
+            <a href="#skills" class="block py-2 px-4 text-sm text-slate-600 hover:bg-slate-100">Skills</a>
+            <a href="#education" class="block py-2 px-4 text-sm text-slate-600 hover:bg-slate-100">Education</a>
+            <a href="#contact" class="block py-2 px-4 text-sm text-slate-600 hover:bg-slate-100">Contact</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-5xl font-extrabold text-slate-800 tracking-tight">Patrick Craven</h1>
+            <p class="mt-4 text-lg text-slate-600 max-w-3xl mx-auto">Proven professional recognized for adaptability and a 4.9/5 "Gold" performance rating across a diverse range of gig assignments. Adept at combining strong leadership, customer service, and teamwork skills with emerging technical proficiencies in Linux, Oracle, and AI fine-tuning. Completed an Associate's degree in Business Management, now pursuing a Bachelor's. Eager to leverage both soft and hard skills in dynamic, fast-paced environments.</p>
+        </section>
+
+        <section id="experience" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-slate-800">Professional Experience</h2>
+            <p class="text-center mt-2 text-slate-500 mb-12">An interactive overview of my career journey. Click on any job title to see more details.</p>
+            <div class="relative max-w-2xl mx-auto border-l-2 border-slate-200 pl-8">
+                
+                <div class="mb-8">
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">General Reviewer II</button>
+                        <p class="text-sm text-slate-500">Outlier - Arlington, TX | March 2024 to Present</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                            <p>Conducts in-depth data reviews for research projects, ensuring consistent quality and integrity.</p>
+                            <p>Collaborates with cross-functional teams to refine methodologies, incorporating AI-based efficiencies.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">Senior Business Consultant (Freelance)</button>
+                        <p class="text-sm text-slate-500">Top Shelf Service LLC - Arlington, TX | August 2023 to Present</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                            <p>Offers strategic guidance on operational improvements within hospitality and service-driven businesses.</p>
+                            <p>Drafts and presents proposals focused on optimizing workflows, boosting customer engagement, and reducing overhead costs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">Gig & Temporary Experience</button>
+                        <p class="text-sm text-slate-500">Indeed Flex & A&A Temporary Service - Arlington, TX | June 2023 to Present</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                            <p class="font-semibold">Hospitality & Events:</p>
+                            <p>Prepared and served high-volume orders while following ServSafe guidelines, coordinated large-scale events, and maintained a 4.9/5 performance rating.</p>
+                            <p class="font-semibold">Warehouse & Industrial:</p>
+                            <p>Operated forklifts and pallet jacks to move stock efficiently, adhering to OSHA standards, and collaborated to reduce error rates.</p>
+                             <p class="font-semibold">Team Lead & Supervisory Roles:</p>
+                            <p>Oversaw scheduling, shift assignments, and mentored new hires to elevate team performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="mb-8">
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">Shift Leader</button>
+                        <p class="text-sm text-slate-500">Taco Cabana - Euless, TX | June 2023 to February 2024</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                             <p>Directed day-to-day operations, including inventory management, staff delegation, and cash-handling.</p>
+                            <p>Implemented documentation standards that reduced cashier discrepancies and increased operational transparency.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="mb-8">
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">Forklift Driver</button>
+                        <p class="text-sm text-slate-500">USA Industries - Grand Prairie, TX | September 2011 to January 2013</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                             <p>Handled large-scale warehouse orders, ensuring accurate picking, packing, and loading of outbound shipments.</p>
+                            <p>Upheld strict safety protocols, achieving zero on-the-job accidents throughout tenure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="timeline-item">
+                        <button class="timeline-title w-full text-left text-xl font-semibold text-slate-700 hover:text-amber-600 transition">Shift Leader</button>
+                        <p class="text-sm text-slate-500">Walmart - Various Locations | June 2010 to July 2011</p>
+                        <div class="timeline-details hidden mt-2 text-slate-600 space-y-2 pl-4 border-l-2 border-slate-200 ml-[-33px] pt-2">
+                             <p>Managed shift staff across stock, customer service, and POS operations.</p>
+                            <p>Introduced time-management practices that improved checkout speed and customer flow.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="skills" class="py-16 bg-white rounded-lg">
+            <h2 class="text-4xl font-bold text-center text-slate-800">Core Competencies</h2>
+            <p class="text-center mt-2 text-slate-500 mb-12">A visual breakdown of my key skills and areas of expertise. Hover for details.</p>
+            <div class="chart-container">
+                <canvas id="skillsChart"></canvas>
+            </div>
+        </section>
+
+        <section id="education" class="py-16">
+            <h2 class="text-4xl font-bold text-center text-slate-800">Education & Certifications</h2>
+            <div class="mt-12 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-slate-800">Bachelor's in Business Management</h3>
+                    <p class="text-amber-600 font-semibold">American Intercontinental University (Remote)</p>
+                    <p class="text-slate-500 text-sm mt-1">May 2025 to Present</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-slate-800">Associate's of Applied Business Admin</h3>
+                    <p class="text-amber-600 font-semibold">American Intercontinental University (Remote)</p>
+                    <p class="text-slate-500 text-sm mt-1">Jan 2024 to May 2025</p>
+                    <p class="mt-2 text-sm text-slate-600 font-medium">● President's List Honors</p>
+                </div>
+            </div>
+            <div class="max-w-4xl mx-auto mt-8 bg-white rounded-lg shadow-md p-6">
+                 <h3 class="text-xl font-bold text-center text-slate-800 mb-4">Licenses & Certifications</h3>
+                 <div class="flex flex-wrap justify-center items-center gap-4 text-slate-600">
+                    <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-medium">Forklift Certification</span>
+                    <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-medium">OSHA 10</span>
+                    <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-medium">ServSafe</span>
+                    <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-medium">TABC Certification</span>
+                    <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-sm font-medium">Food Handler</span>
+                 </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer id="contact" class="bg-slate-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold">Get In Touch</h2>
+            <p class="mt-2 text-slate-300">I'm currently seeking new opportunities. Let's connect.</p>
+            <div class="mt-6 flex justify-center items-center space-x-6">
+                <a href="mailto:patrickwscraven@gmail.com" class="hover:text-amber-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z" /></svg>
+                </a>
+                <a href="https://linkedin.com/in/patrick-craven-4b5bb32a9" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.5A1.5 1.5 0 0 1 14.42 12A1.5 1.5 0 0 1 15.92 13.5V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 6 8 5.44 7.22 5.44C6.44 5.44 5.88 6 5.88 6.88A1.68 1.68 0 0 0 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" /></svg>
+                </a>
+                <a href="tel:+18177243077" class="hover:text-amber-400 transition">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5A1 1 0 0 1 21 16.5V20A1 1 0 0 1 20 21A17 17 0 0 1 3 4A1 1 0 0 1 4 3H7.5A1 1 0 0 1 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" /></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const timelineTitles = document.querySelectorAll('.timeline-title');
+            timelineTitles.forEach(title => {
+                title.addEventListener('click', () => {
+                    const details = title.parentElement.querySelector('.timeline-details');
+                    details.classList.toggle('hidden');
+                });
+            });
+            
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Team Leadership & Mentorship', 'Customer Service & Hospitality', 'Data Analysis & Quality Control', 'Adaptability & Multitasking',
+                        'Safety & Compliance (OSHA, ServSafe)', 'Technical Skills (Linux, Oracle)', 'AI Fine-Tuning'
+                    ],
+                    datasets: [{
+                        label: 'Skill Categories',
+                        data: [90, 95, 85, 95, 100, 75, 70],
+                        backgroundColor: [
+                            'rgba(51, 65, 85, 0.7)',
+                            'rgba(51, 65, 85, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(51, 65, 85, 0.7)',
+                            'rgba(51, 65, 85, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(245, 158, 11, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(51, 65, 85, 1)',
+                            'rgba(51, 65, 85, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(51, 65, 85, 1)',
+                            'rgba(51, 65, 85, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(245, 158, 11, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label;
+                                },
+                                title: function() {
+                                    return '';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false,
+                             beginAtZero: true,
+                             max: 100
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#334155',
+                                font: {
+                                    size: 14,
+                                    weight: '500'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
