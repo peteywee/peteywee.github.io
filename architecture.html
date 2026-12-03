@@ -98,5 +98,27 @@
 <text class="s" x="28" y="420">Storage inventory is not complete runtime conformance. Integration and production gates remain explicit blockers.</text>
 </svg>
 </section>
-<p class="foot">Source references: <a href="https://github.com/peteywee/xqueue">XQueue README</a> · <a href="https://github.com/peteywee/topshelf-operating-system">TOS README</a> · <a href="https://github.com/peteywee/TSAL">TSAL README</a> · <a href="https://github.com/top-shelf-service/color">Color README</a> · <a href="https://github.com/peteywee/teach-v2">Teach v2 README</a>.</p>
+
+<section class="diagram">
+<h2>Teach (original) — adaptive training platform</h2>
+<p>The original Teach repository separates the installable learner experience, API adapter, reusable teaching engine, signed content packs, and reference MCP implementation. Field performance remains an evidence gate for target devices and environments.</p>
+<svg viewBox="0 0 1120 470" role="img" aria-label="Teach original architecture: Next.js PWA connects to Hono API, which uses a strict TypeScript teaching engine and platform packages. Signed content packs provide content inputs. MCP server is a reference implementation. Web and API deploy as separate Vercel apps.">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7bd5c5"/></marker><marker id="arrowb" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8eb9ed"/></marker><marker id="arrowa" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f0b45b"/></marker></defs>
+<rect class="node-blue" x="25" y="55" width="235" height="125" rx="14"/><text class="t" x="142" y="95" text-anchor="middle">Next.js PWA</text><text class="s" x="142" y="125" text-anchor="middle">Learner experience</text><text class="s" x="142" y="150" text-anchor="middle">Installable / offline-tolerant</text>
+<rect class="node" x="340" y="55" width="220" height="125" rx="14"/><text class="t" x="450" y="95" text-anchor="middle">Hono API</text><text class="s" x="450" y="125" text-anchor="middle">Application interface</text><text class="s" x="450" y="150" text-anchor="middle">API server adapter</text>
+<path class="ab" d="M260 118 H340"/>
+<rect class="node-teal" x="645" y="55" width="220" height="125" rx="14"/><text class="t" x="755" y="95" text-anchor="middle">Teaching engine</text><text class="s" x="755" y="125" text-anchor="middle">Strict TypeScript core</text><text class="s" x="755" y="150" text-anchor="middle">Solve First, Teach Second</text>
+<path class="a" d="M560 118 H645"/>
+<rect class="node" x="925" y="55" width="170" height="125" rx="14"/><text class="t" x="1010" y="95" text-anchor="middle">Platform pkgs</text><text class="s" x="1010" y="125" text-anchor="middle">Data / auth / config</text><text class="s" x="1010" y="150" text-anchor="middle">Shared services</text>
+<path class="a" d="M865 118 H925"/>
+<rect class="node-amber" x="645" y="265" width="220" height="105" rx="14"/><text class="t" x="755" y="305" text-anchor="middle">Signed content packs</text><text class="s" x="755" y="335" text-anchor="middle">Versioned content input</text>
+<path class="a" d="M755 180 V265"/>
+<rect class="node-blue" x="340" y="265" width="220" height="105" rx="14"/><text class="t" x="450" y="305" text-anchor="middle">MCP reference server</text><text class="s" x="450" y="335" text-anchor="middle">Separate integration</text>
+<path class="dash" d="M450 180 V265"/>
+<rect class="node-muted" x="25" y="265" width="235" height="105" rx="14"/><text class="t" x="142" y="305" text-anchor="middle">Vercel deployment</text><text class="s" x="142" y="335" text-anchor="middle">Web app + API app</text>
+<path class="dash" d="M142 180 V265"/>
+<text class="s" x="28" y="425">Field performance on target devices remains an explicit evidence gate; the diagram describes repository architecture, not a production SLA.</text>
+</svg>
+</section>
+<p class="foot">Source references: <a href="https://github.com/peteywee/xqueue">XQueue README</a> · <a href="https://github.com/peteywee/topshelf-operating-system">TOS README</a> · <a href="https://github.com/peteywee/TSAL">TSAL README</a> · <a href="https://github.com/top-shelf-service/color">Color README</a> · <a href="https://github.com/peteywee/teach-v2">Teach v2 README</a> · original Teach source is private.</p>
 </main></body></html>
