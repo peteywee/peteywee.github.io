@@ -29,3 +29,14 @@ The GitHub Pages source is this repository's `index.html`. The site is dependenc
 6. Merge only after reviewing the complete diff.
 
 Do not update project status based only on memory, a stale test run, or an unverified deployment claim.
+
+
+## Portfolio resources
+
+- [Live portfolio](https://peteywee.github.io/)
+- [Project evidence index](https://peteywee.github.io/evidence/)
+- [Printable technical résumé](https://peteywee.github.io/resume.html)
+- [Architecture diagrams](https://peteywee.github.io/architecture.html)
+- [Verification ledger](evidence/verification-ledger.md)
+
+The résumé page is print-ready and supports browser Print / Save as PDF. The evidence index links exact-revision workflow runs and versioned releases. Architecture diagrams are based on the selected projects' repository documentation and explicitly mark unfinished integration boundaries.
