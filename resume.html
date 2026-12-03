@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Technical résumé for Patrick Craven — systems builder, software and automation, operations-focused engineering.">
+<title>Patrick Craven — Technical Résumé</title>
+<style>
+:root{color-scheme:light;--ink:#142433;--muted:#4d5b66;--accent:#087e78;--line:#d8e0e5}
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:var(--ink);font:15px/1.48 Arial,Helvetica,sans-serif}
+.toolbar{position:sticky;top:0;padding:12px;text-align:center;background:#142433;color:white}
+button{border:0;border-radius:22px;padding:10px 18px;background:#f0b45b;color:#142433;font-weight:700;cursor:pointer}
+main{max-width:900px;margin:28px auto;padding:44px 54px;background:white;box-shadow:0 8px 30px #14243318}
+h1{font-size:30px;letter-spacing:-.04em;margin:0 0 2px}h2{font-size:12px;letter-spacing:.12em;color:var(--accent);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.contact,.sub{color:var(--muted);font-size:12px}.contact a{color:var(--accent);text-decoration:none}
+p{margin:5px 0}.project{margin:0 0 8px}.project strong{font-size:13px}.project p{font-size:12px}
+.skills{font-size:12px}.experience{font-size:12px}.note{font-size:10px;color:var(--muted);margin-top:16px}
+@media print{body{background:white;font-size:11px}.toolbar{display:none}main{margin:0;max-width:none;padding:0;box-shadow:none}@page{size:letter;margin:.55in}h2{break-after:avoid}.project{break-inside:avoid}}
+@media(max-width:650px){main{margin:0;padding:25px 20px}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+<main>
+<h1>PATRICK CRAVEN</h1>
+<div class="sub">SYSTEMS BUILDER · SOFTWARE & AUTOMATION · OPERATIONS-FOCUSED ENGINEERING</div>
+<div class="contact">Arlington, TX · <a href="mailto:cravenwspatrick@gmail.com">cravenwspatrick@gmail.com</a> · <a href="https://github.com/peteywee">GitHub</a> · <a href="https://peteywee.github.io/">Portfolio</a> · <a href="https://www.linkedin.com/in/patrick-craven-4b5bb32a9">LinkedIn</a></div>
+
+<h2>PROFILE</h2>
+<p>Founder and hands-on systems builder focused on dependable software, automation, developer tooling, and operational workflows. Builds with explicit authority boundaries, contract validation, failure recovery, and revision-specific evidence. Combines self-directed engineering across TypeScript, Node.js, Python, Bash, SQL, Linux, and cloud infrastructure with practical restaurant, warehouse, and team-leadership experience.</p>
+
+<h2>SELECTED ENGINEERING WORK</h2>
+<div class="project"><strong>Color — Linux terminal tooling | Released v3.5.0</strong><p>Built a semantic, role-based terminal color system with configuration validation, recovery/update workflows, GNU ls palette integration, and terminal capability handling. Exact main revision CI passed. <a href="https://github.com/top-shelf-service/color/releases/tag/v3.5.0">Release v3.5.0</a>.</p></div>
+<div class="project"><strong>XQueue — controlled publishing automation | Released v1.2.0</strong><p>Designed a fail-closed publishing workflow with Cloudflare D1/R2, lease/fence and compare-and-swap controls, durable intent, and reconciliation for ambiguous external outcomes. Four workflows passed on the checked main revision. <a href="https://github.com/peteywee/xqueue/releases/tag/1.2.0">Release v1.2.0</a>.</p></div>
+<div class="project"><strong>TopShelf Operating System — execution control</strong><p>Implemented revision- and scope-bound work verification, manifest checks, and JSON receipt readback. TOS CI and scheduled manifest workflows passed on the checked main revision.</p></div>
+<div class="project"><strong>TSAL — automation conformance</strong><p>Built provider-neutral contract and evidence validation with a read-only doctor and strict audit behavior. Verification workflow passed on the checked main revision.</p></div>
+<div class="project"><strong>Teach v2 — modular training platform foundation | In progress</strong><p>Developed a contracts-first modular monolith foundation with domain ownership, PostgreSQL persistence slices, immutable migrations, and a development self-audit. Production-readiness gates remain open.</p></div>
+
+<h2>TECHNICAL SKILLS</h2>
+<p class="skills"><strong>Languages & runtime:</strong> TypeScript, JavaScript, Node.js, Python, Bash, SQL<br>
+<strong>Data & application:</strong> PostgreSQL, SQLite, REST APIs, schema validation, modular monoliths<br>
+<strong>Infrastructure & delivery:</strong> Linux, Git, GitHub Actions, Cloudflare Workers, D1, R2, Vercel, Docker, CI/CD<br>
+<strong>Engineering practices:</strong> contract-first design, authority boundaries, idempotency, concurrency control, evidence capture, fail-closed validation, reconciliation, rollback and recovery design</p>
+
+<h2>LEADERSHIP & OPERATIONS</h2>
+<p class="experience">Founder, Top Shelf Service LLC — develops software and operational systems. Additional experience includes restaurant line operations and shift leadership, warehouse shipping/packing and inventory workflows, RF-scanner use, team training, work assignment, and day-to-day process execution. Team leadership experience across small and mid-sized teams.</p>
+
+<h2>EDUCATION & TRAINING</h2>
+<p class="experience"><strong>Bachelor of Business Administration, Management</strong> — American InterContinental University System, August 2026<br>Food Handler training · OSHA 10-hour training · Microsoft 365 · Excel · Google Workspace</p>
+<p class="note">Project statuses and verification are stated conservatively. CI success is not represented as proof of customer adoption or continuous production operation.</p>
+</main>
+</body></html>
